@@ -1,25 +1,43 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+// App.tsx or main layout file
+import AutoSlidingCards from './components/AutoSlidingCards';
+import ContactForm from './components/contactForm';
+import Footer from './components/Footer';
+import HeroSection from './components/HeroSection';
+import NavBar from './components/Navbar';
+import PortfolioSlider from './components/PortFolioSlider';
+import SEOStatsSection from './components/SeoStatSection';
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <NavBar />
+      
+      <section id="home">
+        {/* Hero content */}
+        <HeroSection />
+      </section>
+      
+      <section id="services">
+        <AutoSlidingCards />
+        {/* Services content */}
+      </section>
+      
+      <section id="about">
+        <SEOStatsSection />
+        {/* About content */}
+      </section>
+      
+      <section id="gallery">
+        <PortfolioSlider />
+        {/* Gallery content */}
+      </section>
+      
+      <section id="contact">
+        <ContactForm />
+        {/* Contact content */}
+      </section>
+      <Footer />
+    </>
   );
 }
 
